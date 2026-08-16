@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon GBA Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: linear-gradient(135deg, #ff1111 25%, #cc0000 75%);
+            color: #ffffff; font-family: 'Press Start 2P', monospace;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px;
+        }
+        h1 { font-size: 20px; color: #ffcc00; text-shadow: 3px 3px 0px #3b4cca, 5px 5px 0px #000; margin-bottom: 25px; text-align: center; }
+        .game-wrapper { width: 800px; max-width: 100%; background-color: #000; padding: 12px; border: 6px solid #ffcc00; box-shadow: 0 0 0 6px #3b4cca; }
+        #game-container { width: 100%; height: 500px; position: relative; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; }
+        #game { width: 100%; height: 100%; }
+        .play-btn { position: absolute; z-index: 99; padding: 20px 40px; font-family: 'Press Start 2P', monospace; font-size: 18px; color: #fff; background-color: #3b4cca; border: 4px solid #ffcc00; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>POKÉMON GBA</h1>
+    <div class="game-wrapper">
+        <div id="game-container">
+            <button id="start-btn" class="play-btn" onclick="startGame()">JOGAR</button>
+            <div id="game"></div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        EJS_player = '#game';
+        EJS_core = 'gba';
+        EJS_gameName = 'Pokemon';
+        EJS_color = '#ffcc00';
+        EJS_startOnLoaded = true;
+        EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+        EJS_gameUrl = 'Pokemon.gba';
+        function startGame() {
+            document.getElementById('start-btn').style.display = 'none';
+            const loader = document.createElement('script');
+            loader.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+            document.body.appendChild(loader);
+        }
+    </script>
+</body>
+</html>
